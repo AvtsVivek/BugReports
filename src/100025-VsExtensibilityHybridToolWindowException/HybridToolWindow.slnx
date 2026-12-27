@@ -1,0 +1,6 @@
+<Solution>
+  <Project Path="HybridToolWindow.OutOfProcExt/HybridToolWindow.OutOfProcExt.csproj" />
+  <Project Path="HybridToolWindow.VSixInProc/HybridToolWindow.VSixInProc.csproj">
+    <Deploy Solution="Debug|*" />
+  </Project>
+</Solution>

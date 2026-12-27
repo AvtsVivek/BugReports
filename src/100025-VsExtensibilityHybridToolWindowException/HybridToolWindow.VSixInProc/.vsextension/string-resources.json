@@ -1,0 +1,4 @@
+{
+  "HybridToolWindow.VSixInProc.InProcToolWindowCommand": "In-proc Command",
+  "HybridToolWindow.OutOfProcExt.OutOfProcToolWindowCommand": "Out-of-proc Command"
+}

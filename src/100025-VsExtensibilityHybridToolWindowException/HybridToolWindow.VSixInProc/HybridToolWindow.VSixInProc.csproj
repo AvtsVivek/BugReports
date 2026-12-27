@@ -1,0 +1,42 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+    <PropertyGroup>
+    <TargetFramework>net472</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <VssdkCompatibleExtension>true</VssdkCompatibleExtension>
+    <Nullable>enable</Nullable>
+    <LangVersion>14</LangVersion>
+    <NeutralLanguage>en-US</NeutralLanguage>
+
+    <GeneratePkgDefFile>false</GeneratePkgDefFile>
+  </PropertyGroup>
+
+    <ItemGroup>
+      <Page Remove="InProcToolWindowContent.xaml" />
+    </ItemGroup>
+
+  <ItemGroup>
+    <!-- Build the out-of-proc component and include its VSIX files without referencing its assembly,
+         since the projects target incompatible frameworks. -->
+    <ProjectReference Include="..\HybridToolWindow.OutOfProcExt\HybridToolWindow.OutOfProcExt.csproj">
+      <ReferenceOutputAssembly>false</ReferenceOutputAssembly>
+      <SkipGetTargetFrameworkProperties>true</SkipGetTargetFrameworkProperties>
+      <IncludeInVSIX>true</IncludeInVSIX>
+      <IncludeOutputGroupsInVSIX>ExtensionFilesOutputGroup</IncludeOutputGroupsInVSIX>
+    </ProjectReference>
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Microsoft.VisualStudio.Extensibility.Build" Version="18.13.1091" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.VisualStudio.Extensibility.Sdk" Version="18.13.1091" PrivateAssets="all" />
+    <PackageReference Include="Microsoft.VisualStudio.SDK" Version="18.13.1091" ExcludeAssets="runtime" />
+  </ItemGroup>
+  <ItemGroup>
+    <!-- Merge the out-of-proc extension.json into the composite extension metadata. -->
+    <DependentExtensionJson Include="$(MSBuildProjectDirectory)\..\HybridToolWindow.OutOfProcExt\bin\$(Configuration)\net10.0-windows8.0\.vsextension\extension.json" />
+  </ItemGroup>
+  <ItemGroup>
+    <EmbeddedResource Include="InProcToolWindowContent.xaml">
+      <Generator>MSBuild:Compile</Generator>
+    </EmbeddedResource>
+  </ItemGroup>
+</Project>
