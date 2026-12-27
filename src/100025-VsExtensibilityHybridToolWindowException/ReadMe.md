@@ -27,7 +27,7 @@ Next, I close the experimental instance, and launch it again the same way by pre
 
 This time around, I click the Out of proc command first. This launches the Out of proc tool window correctly. Then I click the in proc command. Now the in proc window shows up, but with exception. 
 
-So in summary whichever tool window is launched second, is not showing up with exception. So the tool windows by themselves are working correctly. The problem seems to be deeper, or am I missing something?
+So in summary whichever tool window is launched second, is showing up with exception. So the tool windows by themselves are working correctly. The problem seems to be deeper, or am I missing something?
 
 I have added the ActivityLog.xml file mentioned below.
 
