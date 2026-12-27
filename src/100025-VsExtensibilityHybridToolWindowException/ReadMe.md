@@ -7,6 +7,8 @@ This is a very basic solution which one dotnet framework 472 project and one net
 
 Then I added tool windows to each of the two projects.
 
+![Add Tool window](images/49_50_AddNewItem.png)
+
 I built the solution and pressed F5 to launch the experimental instance. From the Extensions menu, I see sub menus for both of the tool windows
 
 ![Extension Menu](images/50_50_ToolWindowCommands.png)
